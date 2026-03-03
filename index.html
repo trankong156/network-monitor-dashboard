@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NetPulse — Network Monitor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Berkeley+Mono&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ═══ SIDEBAR ═══ -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-logo">
+    <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+      <rect x="1" y="1" width="8" height="8" rx="2" fill="var(--accent)"/>
+      <rect x="13" y="1" width="8" height="8" rx="2" fill="var(--fg-muted)" opacity=".4"/>
+      <rect x="1" y="13" width="8" height="8" rx="2" fill="var(--fg-muted)" opacity=".4"/>
+      <rect x="13" y="13" width="8" height="8" rx="2" fill="var(--accent)" opacity=".6"/>
+    </svg>
+    <span class="sidebar-logo-text">NetPulse</span>
+  </div>
+
+  <nav class="sidebar-nav">
+    <div class="nav-section">
+      <a class="nav-item active" data-view="overview" href="#">
+        <svg width="15" height="15" viewBox="0 0 15 15"><path d="M1 1h5v5H1zM9 1h5v5H9zM1 9h5v5H1zM9 9h5v5H9z" fill="currentColor" opacity=".7"/></svg>
+        Overview
+      </a>
+      <a class="nav-item" data-view="topology" href="#">
+        <svg width="15" height="15" viewBox="0 0 15 15"><circle cx="7.5" cy="7.5" r="2" fill="currentColor"/><circle cx="2" cy="2" r="1.5" fill="currentColor" opacity=".6"/><circle cx="13" cy="2" r="1.5" fill="currentColor" opacity=".6"/><circle cx="2" cy="13" r="1.5" fill="currentColor" opacity=".6"/><circle cx="13" cy="13" r="1.5" fill="currentColor" opacity=".6"/><line x1="7.5" y1="7.5" x2="2" y2="2" stroke="currentColor" stroke-width="1" opacity=".4"/><line x1="7.5" y1="7.5" x2="13" y2="2" stroke="currentColor" stroke-width="1" opacity=".4"/><line x1="7.5" y1="7.5" x2="2" y2="13" stroke="currentColor" stroke-width="1" opacity=".4"/><line x1="7.5" y1="7.5" x2="13" y2="13" stroke="currentColor" stroke-width="1" opacity=".4"/></svg>
+        Topology
+      </a>
+      <a class="nav-item" data-view="alerts" href="#">
+        <svg width="15" height="15" viewBox="0 0 15 15"><path d="M7.5 1L13.5 12H1.5L7.5 1z" stroke="currentColor" stroke-width="1.2" fill="none"/><line x1="7.5" y1="5" x2="7.5" y2="9" stroke="currentColor" stroke-width="1.2"/><circle cx="7.5" cy="10.5" r=".8" fill="currentColor"/></svg>
+        Alerts
+        <span class="nav-badge" id="alert-badge">3</span>
+      </a>
+      <a class="nav-item" data-view="devices" href="#">
+        <svg width="15" height="15" viewBox="0 0 15 15"><rect x="1" y="3" width="13" height="9" rx="1.5" stroke="currentColor" stroke-width="1.2" fill="none"/><line x1="5" y1="12" x2="10" y2="12" stroke="currentColor" stroke-width="1.2"/><line x1="7.5" y1="12" x2="7.5" y2="14" stroke="currentColor" stroke-width="1.2"/></svg>
+        Devices
+      </a>
+      <a class="nav-item" data-view="incidents" href="#">
+        <svg width="15" height="15" viewBox="0 0 15 15"><circle cx="7.5" cy="7.5" r="6" stroke="currentColor" stroke-width="1.2" fill="none"/><line x1="7.5" y1="4" x2="7.5" y2="8" stroke="currentColor" stroke-width="1.5"/><circle cx="7.5" cy="10.5" r=".8" fill="currentColor"/></svg>
+        Incidents
+      </a>
+    </div>
+
+    <div class="nav-section">
+      <p class="nav-label">Analytics</p>
+      <a class="nav-item" data-view="pulse" href="#">
+        <svg width="15" height="15" viewBox="0 0 15 15"><polyline points="1,8 4,4 7,10 10,6 14,8" stroke="currentColor" stroke-width="1.3" fill="none"/></svg>
+        Pulse
+      </a>
+      <a class="nav-item" data-view="slo" href="#">
+        <svg width="15" height="15" viewBox="0 0 15 15"><circle cx="7.5" cy="7.5" r="5.5" stroke="currentColor" stroke-width="1.2" fill="none"/><path d="M7.5 7.5L7.5 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M7.5 7.5L11 9.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" opacity=".7"/></svg>
+        SLO / SLA
+      </a>
+      <a class="nav-item" data-view="flows" href="#">
+        <svg width="15" height="15" viewBox="0 0 15 15"><path d="M1 3h13M1 7.5h8M1 12h5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+        Flows
+      </a>
+    </div>
+  </nav>
+
+  <div class="sidebar-footer">
+    <div class="env-switcher">
+      <span class="env-dot"></span>
+      <span>Production</span>
+      <svg width="10" height="10" viewBox="0 0 10 10"><path d="M2 4l3 3 3-3" stroke="currentColor" stroke-width="1.2" fill="none"/></svg>
+    </div>
+  </div>
+</aside>
+
+<!-- ═══ MAIN ═══ -->
+<main class="main" id="main">
+
+  <!-- TOP BAR -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="sidebar-toggle" id="sidebar-toggle">
+        <svg width="16" height="16" viewBox="0 0 16 16"><rect y="3" width="16" height="1.5" rx=".75" fill="currentColor"/><rect y="7.25" width="16" height="1.5" rx=".75" fill="currentColor"/><rect y="11.5" width="16" height="1.5" rx=".75" fill="currentColor"/></svg>
+      </button>
+      <h1 class="page-title" id="page-title">Overview</h1>
+    </div>
+    <div class="topbar-center">
+      <div class="search-box">
+        <svg width="13" height="13" viewBox="0 0 13 13"><circle cx="5.5" cy="5.5" r="4.5" stroke="currentColor" stroke-width="1.2" fill="none"/><line x1="9" y1="9" x2="12" y2="12" stroke="currentColor" stroke-width="1.3"/></svg>
+        <input type="text" placeholder="Search devices, IPs, alerts…" id="search-input" />
+        <kbd>⌘K</kbd>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <div class="time-range-group">
+        <button class="time-btn active" data-range="15m">15m</button>
+        <button class="time-btn" data-range="1h">1h</button>
+        <button class="time-btn" data-range="6h">6h</button>
+        <button class="time-btn" data-range="24h">24h</button>
+        <button class="time-btn" data-range="7d">7d</button>
+      </div>
+      <button class="icon-btn" title="Refresh" id="refresh-btn">
+        <svg width="14" height="14" viewBox="0 0 14 14"><path d="M13 2v4h-4" stroke="currentColor" stroke-width="1.3" fill="none" stroke-linecap="round"/><path d="M1 7a6 6 0 0 1 10.3-4.2L13 6" stroke="currentColor" stroke-width="1.3" fill="none"/><path d="M1 12v-4h4" stroke="currentColor" stroke-width="1.3" fill="none" stroke-linecap="round"/><path d="M13 7a6 6 0 0 1-10.3 4.2L1 8" stroke="currentColor" stroke-width="1.3" fill="none"/></svg>
+      </button>
+      <button class="icon-btn" title="Settings">
+        <svg width="14" height="14" viewBox="0 0 14 14"><circle cx="7" cy="7" r="2" stroke="currentColor" stroke-width="1.2" fill="none"/><path d="M7 1v2M7 11v2M1 7h2M11 7h2M2.5 2.5l1.4 1.4M10.1 10.1l1.4 1.4M2.5 11.5l1.4-1.4M10.1 3.9l1.4-1.4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+      </button>
+      <div class="avatar">SRE</div>
+    </div>
+  </header>
+
+  <!-- VIEWS CONTAINER -->
+  <div class="views-container">
+
+    <!-- ── VIEW: OVERVIEW ── -->
+    <section class="view active" id="view-overview">
+
+      <!-- KPI STRIP -->
+      <div class="kpi-strip">
+        <div class="kpi-card" data-status="ok">
+          <div class="kpi-label">Uptime</div>
+          <div class="kpi-value" id="kpi-uptime">99.97<span>%</span></div>
+          <div class="kpi-delta positive">↑ 0.02% vs last week</div>
+        </div>
+        <div class="kpi-card" data-status="warn">
+          <div class="kpi-label">Avg Latency</div>
+          <div class="kpi-value" id="kpi-latency">4.2<span>ms</span></div>
+          <div class="kpi-delta negative">↑ 1.1ms spike detected</div>
+        </div>
+        <div class="kpi-card" data-status="ok">
+          <div class="kpi-label">Packet Loss</div>
+          <div class="kpi-value" id="kpi-loss">0.03<span>%</span></div>
+          <div class="kpi-delta positive">↓ stable</div>
+        </div>
+        <div class="kpi-card" data-status="ok">
+          <div class="kpi-label">Throughput</div>
+          <div class="kpi-value" id="kpi-throughput">18.4<span>Gbps</span></div>
+          <div class="kpi-delta neutral">→ nominal</div>
+        </div>
+        <div class="kpi-card" data-status="critical">
+          <div class="kpi-label">Active Incidents</div>
+          <div class="kpi-value" id="kpi-incidents">3<span></span></div>
+          <div class="kpi-delta negative">2 critical · 1 warning</div>
+        </div>
+        <div class="kpi-card" data-status="ok">
+          <div class="kpi-label">Devices Online</div>
+          <div class="kpi-value" id="kpi-devices">142<span>/148</span></div>
+          <div class="kpi-delta negative">6 unreachable</div>
+        </div>
+      </div>
+
+      <!-- MAIN GRID -->
+      <div class="main-grid">
+
+        <!-- LEFT COL -->
+        <div class="col-left">
+
+          <!-- Topology mini -->
+          <div class="card" id="card-topology">
+            <div class="card-header">
+              <div class="card-title">
+                <span class="card-title-dot"></span>
+                Network Topology
+              </div>
+              <div class="card-actions">
+                <span class="chip chip-ok">Live</span>
+                <button class="card-btn" data-view="topology" id="expand-topology">Expand →</button>
+              </div>
+            </div>
+            <div class="topology-mini" id="topology-canvas-wrap">
+              <canvas id="topology-canvas"></canvas>
+              <div class="topology-legend">
+                <span><i class="dot dot-ok"></i>Healthy</span>
+                <span><i class="dot dot-warn"></i>Warning</span>
+                <span><i class="dot dot-crit"></i>Critical</span>
+                <span><i class="dot dot-off"></i>Offline</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Charts -->
+          <div class="card" id="card-charts">
+            <div class="card-header">
+              <div class="card-title">
+                <span class="card-title-dot"></span>
+                Performance Metrics
+              </div>
+              <div class="card-actions">
+                <div class="chart-tab-group">
+                  <button class="chart-tab active" data-chart="throughput">Throughput</button>
+                  <button class="chart-tab" data-chart="latency">Latency</button>
+                  <button class="chart-tab" data-chart="loss">Packet Loss</button>
+                </div>
+              </div>
+            </div>
+            <div class="chart-wrap">
+              <canvas id="metric-chart"></canvas>
+              <div class="chart-y-labels" id="chart-y-labels"></div>
+            </div>
+            <div class="chart-footer">
+              <span class="chart-stat">P50 <b id="stat-p50">—</b></span>
+              <span class="chart-stat">P95 <b id="stat-p95">—</b></span>
+              <span class="chart-stat">Max <b id="stat-max">—</b></span>
+              <span class="chart-stat">Avg <b id="stat-avg">—</b></span>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- RIGHT COL -->
+        <div class="col-right">
+
+          <!-- Active Incidents -->
+          <div class="card" id="card-incidents">
+            <div class="card-header">
+              <div class="card-title">
+                <span class="card-title-dot dot-crit"></span>
+                Active Incidents
+              </div>
+              <button class="card-btn">View all</button>
+            </div>
+            <div class="incident-list" id="incident-list"></div>
+          </div>
+
+          <!-- Alert Stream -->
+          <div class="card card-alerts" id="card-alerts">
+            <div class="card-header">
+              <div class="card-title">
+                <span class="card-title-dot dot-live"></span>
+                Alert Stream
+              </div>
+              <div class="card-actions">
+                <button class="chip chip-pause" id="pause-alerts">Pause</button>
+              </div>
+            </div>
+            <div class="alert-stream" id="alert-stream"></div>
+          </div>
+
+          <!-- SLO Widgets -->
+          <div class="card" id="card-slo">
+            <div class="card-header">
+              <div class="card-title">
+                <span class="card-title-dot"></span>
+                SLO Status
+              </div>
+            </div>
+            <div class="slo-list" id="slo-list"></div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- BOTTOM: Device Table -->
+      <div class="card card-table">
+        <div class="card-header">
+          <div class="card-title">
+            <span class="card-title-dot"></span>
+            Device / Link Table
+          </div>
+          <div class="card-actions">
+            <input type="text" class="table-filter" placeholder="Filter…" id="table-filter" />
+            <button class="card-btn">Export</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table" id="device-table">
+            <thead>
+              <tr>
+                <th data-sort="status">Status</th>
+                <th data-sort="name">Device</th>
+                <th data-sort="ip">IP</th>
+                <th data-sort="type">Type</th>
+                <th data-sort="latency">Latency</th>
+                <th data-sort="loss">Loss</th>
+                <th data-sort="uptime">Uptime</th>
+                <th>Trend</th>
+              </tr>
+            </thead>
+            <tbody id="device-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ── VIEW: TOPOLOGY ── -->
+    <section class="view" id="view-topology">
+      <div class="card card-full">
+        <div class="card-header">
+          <div class="card-title"><span class="card-title-dot dot-live"></span>Network Topology — Full View</div>
+          <div class="card-actions">
+            <button class="chip" id="topo-reset">Reset</button>
+            <button class="chip" id="topo-fit">Fit</button>
+          </div>
+        </div>
+        <canvas id="topology-full-canvas"></canvas>
+        <div class="topology-legend inline">
+          <span><i class="dot dot-ok"></i>Healthy</span>
+          <span><i class="dot dot-warn"></i>Warning</span>
+          <span><i class="dot dot-crit"></i>Critical</span>
+          <span><i class="dot dot-off"></i>Offline</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── VIEW: ALERTS ── -->
+    <section class="view" id="view-alerts">
+      <div class="card card-full">
+        <div class="card-header">
+          <div class="card-title"><span class="card-title-dot dot-crit dot-live"></span>All Alerts</div>
+          <div class="card-actions">
+            <select class="filter-select" id="alert-severity-filter">
+              <option value="all">All severities</option>
+              <option value="critical">Critical</option>
+              <option value="warning">Warning</option>
+              <option value="info">Info</option>
+            </select>
+            <button class="chip chip-ok" id="ack-all-btn">Ack All</button>
+          </div>
+        </div>
+        <div class="alerts-full-list" id="alerts-full-list"></div>
+      </div>
+    </section>
+
+    <!-- ── VIEW: DEVICES ── -->
+    <section class="view" id="view-devices">
+      <div class="card card-full">
+        <div class="card-header">
+          <div class="card-title"><span class="card-title-dot"></span>All Devices</div>
+          <div class="card-actions">
+            <input type="text" class="table-filter" placeholder="Filter…" id="device-full-filter" />
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table" id="device-full-table">
+            <thead>
+              <tr>
+                <th>Status</th><th>Device</th><th>IP</th><th>Type</th>
+                <th>Location</th><th>Latency</th><th>Loss</th><th>Uptime</th><th>Last Seen</th>
+              </tr>
+            </thead>
+            <tbody id="device-full-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── VIEW: INCIDENTS ── -->
+    <section class="view" id="view-incidents">
+      <div class="card card-full">
+        <div class="card-header">
+          <div class="card-title"><span class="card-title-dot dot-crit"></span>Incidents</div>
+          <div class="card-actions">
+            <button class="chip">Create Incident</button>
+          </div>
+        </div>
+        <div class="incident-full-list" id="incident-full-list"></div>
+      </div>
+    </section>
+
+    <!-- ── VIEW: PULSE ── -->
+    <section class="view" id="view-pulse">
+      <div class="card card-full">
+        <div class="card-header">
+          <div class="card-title"><span class="card-title-dot dot-live"></span>Network Pulse</div>
+        </div>
+        <div class="pulse-grid" id="pulse-grid"></div>
+      </div>
+    </section>
+
+    <!-- ── VIEW: SLO ── -->
+    <section class="view" id="view-slo">
+      <div class="card card-full">
+        <div class="card-header">
+          <div class="card-title"><span class="card-title-dot"></span>SLO / SLA Overview</div>
+        </div>
+        <div class="slo-full-grid" id="slo-full-grid"></div>
+      </div>
+    </section>
+
+    <!-- ── VIEW: FLOWS ── -->
+    <section class="view" id="view-flows">
+      <div class="card card-full">
+        <div class="card-header">
+          <div class="card-title"><span class="card-title-dot dot-live"></span>NetFlow / Traffic Flows</div>
+        </div>
+        <div class="flows-empty">
+          <svg width="40" height="40" viewBox="0 0 40 40" opacity=".3"><path d="M4 20h32M4 12h24M4 28h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <p>Connect a NetFlow collector to view traffic flows.</p>
+        </div>
+      </div>
+    </section>
+
+  </div><!-- end views-container -->
+</main>
+
+<!-- ═══ SLIDE-OVER DETAIL PANEL ═══ -->
+<div class="slideover-backdrop" id="slideover-backdrop"></div>
+<aside class="slideover" id="slideover">
+  <div class="slideover-header">
+    <div class="slideover-title" id="slideover-title">Device Detail</div>
+    <button class="slideover-close" id="slideover-close">
+      <svg width="14" height="14" viewBox="0 0 14 14"><path d="M1 1l12 12M13 1L1 13" stroke="currentColor" stroke-width="1.5"/></svg>
+    </button>
+  </div>
+  <div class="slideover-body" id="slideover-body"></div>
+</aside>
+
+<!-- ═══ COMMAND PALETTE ═══ -->
+<div class="cmd-backdrop" id="cmd-backdrop"></div>
+<div class="cmd-palette" id="cmd-palette">
+  <div class="cmd-input-wrap">
+    <svg width="15" height="15" viewBox="0 0 15 15"><circle cx="6" cy="6" r="5" stroke="currentColor" stroke-width="1.3" fill="none"/><line x1="10" y1="10" x2="14" y2="14" stroke="currentColor" stroke-width="1.5"/></svg>
+    <input type="text" class="cmd-input" id="cmd-input" placeholder="Type a command or search…" />
+    <kbd class="cmd-esc">ESC</kbd>
+  </div>
+  <div class="cmd-results" id="cmd-results"></div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
